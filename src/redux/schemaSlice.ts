@@ -25,16 +25,17 @@ const schemaSlice = createSlice({
       state.com[state.currentSelectStatus].status.desc.status = payload;
     },
     // 更新图片选项状态
+    // TODO: Phase 3 — 与 setOptions 逻辑完全相同，考虑合并
     setPicOptions(state, { payload }) {
       const oldValue = state.com[state.currentSelectStatus].status.options.status;
       state.com[state.currentSelectStatus].status.options.status = payload;
-     
     },
     // 更新普通选项状态
+    // TODO: Phase 3 — 与 setPicOptions 逻辑完全相同，考虑合并
     setOptions(state, { payload }) {
       const oldValue = state.com[state.currentSelectStatus].status.options.status;
       state.com[state.currentSelectStatus].status.options.status = payload;
-      
+
     },
     // 更新标题状态
     setTitle(state, { payload }) {

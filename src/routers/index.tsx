@@ -1,5 +1,5 @@
-import { createBrowserRouter, type RouteObject, Navigate } from "react-router-dom";
 import EditorView from "@/views/EditorView";
+import PreviewView from "@/views/PreviewView";
 import MaterialView from "@/views/MaterialView";
 import AdvancedGroupView from "@/views/MaterialView/AdvancedGroupView";
 import InputGroupView from "@/views/MaterialView/InputGroupView";
@@ -7,7 +7,7 @@ import ContactGroupView from "@/views/MaterialView/ContactGroupView";
 import SelectGropView from "@/views/MaterialView/SelectGropView";
 import NoteGroupView from "@/views/MaterialView/NoteGroupView";
 import PersonalInfoGroupView from "@/views/MaterialView/PersonalInfoGroupView";
-import SinglePicSelect from "@/components/SurveyCom/Materials/SelectComs/SingleSelect";
+import SinglePicSelect from "@/components/SurveyCom/Materials/SelectComs/SinglePicSelect";
 import MultiPicSelect from "@/components/SurveyCom/Materials/SelectComs/MultiPicSelect";
 import OptionSelect from "@/components/SurveyCom/Materials/SelectComs/OptionSelect";
 import MultiSelect from "@/components/SurveyCom/Materials/SelectComs/MultiSelect";
@@ -17,12 +17,13 @@ import Outline from "@/views/EditorView/EditorLeftView/Outline";
 import Input from "@/components/SurveyCom/Materials/InputComs/Input";
 
 import App from "@/App";
+import { createBrowserRouter, type RouteObject, Navigate, type LoaderFunctionArgs } from "react-router-dom";
 import { store } from "@/redux/store";
 import { setSelectStatus } from "@/redux/schemaSlice";
 
-const capturePathLoader = ({ request }) => {
+const capturePathLoader = ({ request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
-  const targetPath = url.pathname; // 例如 "/dashboard"
+  const targetPath = url.pathname;
   const selectStatus = targetPath.split("/").pop();
   // 同步派发到 Redux
   store.dispatch(setSelectStatus(selectStatus));
@@ -51,6 +52,11 @@ const routes: RouteObject[] = [
         element: <Navigate to="type" replace />,
       },
     ],
+  },
+  // 问卷预览
+  {
+    path: "/preview",
+    element: <PreviewView />,
   },
   // 组件市场
   {

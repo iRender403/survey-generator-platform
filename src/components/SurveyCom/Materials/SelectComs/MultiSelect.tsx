@@ -7,9 +7,11 @@ import type { OptionsStatus } from "@/types/editPropsType";
 
 interface MultiSelectProps {
   status?: (OptionsStatus & number) | OptionsStatus;
+  preview?: boolean;
 }
 
 export default function MultiSelect(props: MultiSelectProps) {
+  const { preview } = props;
   const outletContext = useOutletContext() as Partial<OptionsStatus>;
   const multiSelectStatues = props.status || outletContext;
   const [value, setValue] = useState<number[]>([]);

@@ -1,9 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button, Avatar } from "antd";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, EyeOutlined } from "@ant-design/icons";
 import { Col, Row } from "antd";
 export default function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const goHome = () => {
     navigate("/");
@@ -30,6 +31,26 @@ export default function Header() {
             }}
           >
             <Button icon={<ArrowLeftOutlined />} shape="circle" size="small" onClick={goHome} />
+            {/* 编辑器页面显示预览按钮 */}
+            {location.pathname.startsWith("/editor") && (
+              <Button
+                icon={<EyeOutlined />}
+                size="small"
+                onClick={() => navigate("/preview")}
+              >
+                预览
+              </Button>
+            )}
+            {/* 预览页面显示返回编辑器按钮 */}
+            {location.pathname === "/preview" && (
+              <Button
+                icon={<ArrowLeftOutlined />}
+                size="small"
+                onClick={() => navigate("/editor")}
+              >
+                返回编辑器
+              </Button>
+            )}
           </div>
         </Col>
         <Col>

@@ -47,7 +47,7 @@ export default function CenterView() {
         const oldIndex = comStatus.findIndex((item) => item.id === activeId);
         const newIndex = comStatus.findIndex((item) => item.id === event.over?.id);
         setActiveId(null);
-        if (oldIndex !== -1 && newIndex !== -1) {
+        if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
           dispatch(reorderComponents({ oldIndex, newIndex }));
         }
       }}

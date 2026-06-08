@@ -1,10 +1,26 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { ComponentStatus } from "@/types/schemaDiscript";
 
-const initialState = {
-  currentIndex: -1 as number,
-  comStatus: [] as ComponentStatus[],
-};
+interface EditorState {
+  currentIndex: number;
+  comStatus: ComponentStatus[];
+}
+
+const STORAGE_KEY = 'survey-editor';
+
+function loadState(): EditorState {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      return JSON.parse(saved);
+    }
+  } catch {
+    // JSON parse failed or localStorage unavailable, use defaults
+  }
+  return { currentIndex: -1, comStatus: [] };
+}
+
+const initialState: EditorState = loadState();
 
 const editorSlice = createSlice({
   name: 'editor',
@@ -15,7 +31,7 @@ const editorSlice = createSlice({
       state.currentIndex = payload;
     },
     // 设置当前选中的组件状态
-    addComponentStatus(state: EditorState, { payload }: { payload: ComponentStatus }) {  
+    addComponentStatus(state: EditorState, { payload }: { payload: ComponentStatus }) {
       state.comStatus.push(payload);
     },
     // 更新当前选中组件的某个状态字段
@@ -23,15 +39,15 @@ const editorSlice = createSlice({
       state: EditorState,
       { payload }: { payload: { type: string; value: any } }
     ) {
-      
+
       if (state.currentIndex >= 0 && state.currentIndex < state.comStatus.length) {
         const currentComponent = state.comStatus[state.currentIndex];
-        
+
         if (currentComponent.status[payload.type as keyof typeof currentComponent.status]) {
           const oldValue = (currentComponent.status[payload.type as keyof typeof currentComponent.status] as any).status;
           (currentComponent.status[payload.type as keyof typeof currentComponent.status] as any).status = payload.value;
-        } 
-      } 
+        }
+      }
     },
     // 重新排序组件列表
     reorderComponents(
@@ -69,6 +85,7 @@ const editorSlice = createSlice({
   },
 });
 
-export type EditorState = typeof initialState;
+export type { EditorState };
 export const { setCurrentIndex, addComponentStatus, updateComponentStatus, reorderComponents, removeComponent } = editorSlice.actions;
 export default editorSlice.reducer;
+

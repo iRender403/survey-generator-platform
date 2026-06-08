@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Radio } from "antd";
 import type { OptionsStatus } from "@/types/editPropsType";
 
-export default function SigleSelect(props: { status?: (OptionsStatus & number) | OptionsStatus }) {
+export default function SigleSelect(props: { status?: (OptionsStatus & number) | OptionsStatus; preview?: boolean }) {
+  const { preview } = props;
   const singleSelectStatues: (OptionsStatus & number) | OptionsStatus = props.status || useOutletContext();
   const [value, setValue] = useState(0);
 

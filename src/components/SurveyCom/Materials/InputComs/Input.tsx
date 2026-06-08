@@ -8,9 +8,11 @@ import { setContent } from "@/redux/schemaSlice";
 
 interface InputProps {
   status?: InputStatus;
+  preview?: boolean;
 }
 
 export default function Input(props: InputProps) {
+  const { preview } = props;
   const outletContext: InputStatus = useOutletContext();
   const inputStatus: InputStatus = props.status || outletContext;
   const dispatch = useAppDispatch();
@@ -35,6 +37,7 @@ export default function Input(props: InputProps) {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (preview) return;
     dispatch(setContent(e.target.value));
   };
 
