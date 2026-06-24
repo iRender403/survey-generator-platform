@@ -1,5 +1,5 @@
 import { Input } from "antd";
-import { useContext, useRef, useEffect } from "react";
+import { useContext } from "react";
 import { UpdateStatusContext } from "@/views/MaterialView/Layout";
 
 interface DescEditorProps {
@@ -11,12 +11,6 @@ interface DescEditorProps {
 export default function DescEditor(props: DescEditorProps) {
   const { type, onUpdate, status } = props;
   const updateStatus = useContext(UpdateStatusContext);
-  const renderCount = useRef(0);
-  const statusRef = useRef(status);
-
-  useEffect(() => {
-    statusRef.current = status;
-  });
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;

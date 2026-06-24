@@ -27,9 +27,11 @@ export default function WeightEditor(props: WeightEditorProps) {
 
   const currentWeight = status.currentStatus || 0;
 
+  const label = type.startsWith('title') ? '标题粗细' : '描述粗细';
+
   return (
     <div>
-      <label style={{ display: 'block', marginBottom: '8px' }}>字体粗细</label>
+      <label style={{ display: 'block', marginBottom: '8px' }}>{label}</label>
       <Radio.Group value={currentWeight} onChange={(e) => handleChange(e.target.value)}>
         {weights.map((w, index) => (
           <Radio.Button key={index} value={index}>
