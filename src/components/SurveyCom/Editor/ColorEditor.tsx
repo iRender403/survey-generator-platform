@@ -24,11 +24,9 @@ export default function ColorEditor(props: ColorEditorProps) {
 
   const color = status.status || '#000000';
 
-  const label = type.startsWith('title') ? '标题颜色' : '描述颜色';
-
   return (
     <div>
-      <label style={{ display: 'block', marginBottom: '8px' }}>{label}</label>
+      <label style={{ display: 'block', marginBottom: '8px' }}>颜色选择</label>
       <ColorPicker value={color} onChange={(value) => handleChange(value.toHexString())} />
     </div>
   );

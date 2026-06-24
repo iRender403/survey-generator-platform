@@ -1,5 +1,5 @@
 import { Input } from 'antd';
-import { useContext } from 'react';
+import { useContext, useRef, useEffect } from 'react';
 import { UpdateStatusContext } from '@/views/MaterialView/Layout';
 
 interface TitleEditorProps {
@@ -11,6 +11,7 @@ interface TitleEditorProps {
 export default function TitleEditor(props: TitleEditorProps) {
   const { type, onUpdate, status } = props;
   const updateStatus = useContext(UpdateStatusContext);
+  
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
