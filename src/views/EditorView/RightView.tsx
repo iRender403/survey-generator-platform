@@ -10,7 +10,6 @@ export default function RightView() {
   const comStatus: ComponentStatus[] = useAppSelector((state) => state.editor.comStatus);
   const currentComponent: ComponentStatus = comStatus[currentIndex];
   
-  const renderCount = useRef(0);
   const componentRef = useRef(currentComponent);
   
   useEffect(() => {
