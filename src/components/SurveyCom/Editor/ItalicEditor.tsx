@@ -27,9 +27,11 @@ export default function ItalicEditor(props: ItalicEditorProps) {
 
   const currentItalic = status.currentStatus || 0;
 
+  const label = type.startsWith('title') ? '标题斜体' : '描述斜体';
+
   return (
     <div>
-      <label style={{ display: 'block', marginBottom: '8px' }}>斜体设置</label>
+      <label style={{ display: 'block', marginBottom: '8px' }}>{label}</label>
       <Radio.Group value={currentItalic} onChange={(e) => handleChange(e.target.value)}>
         {italics.map((i, index) => (
           <Radio.Button key={index} value={index}>
