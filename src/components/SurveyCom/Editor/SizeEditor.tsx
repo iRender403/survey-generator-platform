@@ -25,11 +25,10 @@ export default function SizeEditor(props: SizeEditorProps) {
 
   const sizes = status.status || ['22', '20', '18'];
   const currentSize = status.currentStatus || 0;
-  const label = type.startsWith('title') ? '标题尺寸' : '描述尺寸';
 
   return (
     <div>
-      <label style={{ display: 'block', marginBottom: '8px' }}>{label}</label>
+      <label style={{ display: 'block', marginBottom: '8px' }}>标题尺寸</label>
       <Radio.Group value={currentSize} onChange={(e) => handleChange(e.target.value)}>
         {sizes.map((s, index) => (
           <Radio.Button key={index} value={index}>

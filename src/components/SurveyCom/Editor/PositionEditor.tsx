@@ -11,7 +11,7 @@ interface PositionEditorProps {
   onUpdate?: (type: string, value: number) => void;
 }
 
-const positions = ['左对齐', '居中对齐', '右对齐'];
+const positions = ['左对齐', '居中对齐'];
 
 export default function PositionEditor(props: PositionEditorProps) {
   const { type, status, onUpdate } = props;

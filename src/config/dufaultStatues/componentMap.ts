@@ -13,7 +13,6 @@ import WeightEditor from '@/components/SurveyCom/Editor/WeightEditor';
 import ItalicEditor from '@/components/SurveyCom/Editor/ItalicEditor';
 import ColorEditor from '@/components/SurveyCom/Editor/ColorEditor';
 import OptionPicEditor from '@/components/SurveyCom/Editor/OptionPicEditor';
-import ContentEditor from '@/components/SurveyCom/Editor/ContentEditor';
 
 export const materialComponentMap = {
   'single-select': SigleSelect,
@@ -34,7 +33,6 @@ export const editorComponentMap = {
   'italic-editor': ItalicEditor,
   'color-editor': ColorEditor,
   'options-pic-editor': OptionPicEditor,
-  'content-editor': ContentEditor,
 } as const;
 
 export type MaterialType = keyof typeof materialComponentMap;
