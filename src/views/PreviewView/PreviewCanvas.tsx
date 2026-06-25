@@ -44,7 +44,7 @@ export default function PreviewCanvas() {
             title={`Q${index + 1}`}
             style={{ marginBottom: "20px" }}
           >
-            <MaterialComponent status={component.status} preview={true} />
+            <MaterialComponent status={component.status as any} preview={true} />
           </Card>
         );
       })}

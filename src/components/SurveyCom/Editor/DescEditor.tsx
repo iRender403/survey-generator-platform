@@ -9,7 +9,7 @@ interface DescEditorProps {
 }
 
 export default function DescEditor(props: DescEditorProps) {
-  const { type, onUpdate, status } = props;
+  const { type, onUpdate } = props;
   const updateStatus = useContext(UpdateStatusContext);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {

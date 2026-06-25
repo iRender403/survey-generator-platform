@@ -1,48 +1,75 @@
-import MaterialHeader from '../../Common/MaterialsHeader';
 import { useOutletContext } from 'react-router-dom';
-import { getTextStatus, getStringStatus, getCurrentStatus, getStringStatusByCurrentStatus } from '@/utils';
-import { useMemo, useState } from 'react';
-import { Radio } from 'antd';
+import { useState } from 'react';
+import { Radio, Image } from 'antd';
+import { getStringStatus } from '@/utils';
+import { useComputedStyle } from '@/hooks/useComputedStyle';
+import SurveyQuestionWrapper from '../../Common/SurveyQuestionWrapper';
 import type { OptionsStatus } from '@/types/editPropsType';
+import type { PicTitleDescStatusArr } from '@/types/editPropsType';
 
-export default function SigleSelect(props: { status?: OptionsStatus & number; preview?: boolean }) {
+interface SinglePicSelectProps {
+  status?: OptionsStatus;
+  preview?: boolean;
+}
+
+export default function SinglePicSelect(props: SinglePicSelectProps) {
   const { preview } = props;
-  const singleSelectStatues: OptionsStatus & number = props.status || useOutletContext();
-  const [value, setValue] = useState(0);
+  const outletContext = useOutletContext() as OptionsStatus | undefined;
+  const singlePicStatus: OptionsStatus | undefined = props.status || outletContext;
+  const [value, setValue] = useState<number>(0);
 
-  const computedState = useMemo(
-    () => ({
-      title: getTextStatus(singleSelectStatues.title),
-      desc: getTextStatus(singleSelectStatues.desc),
-      options: getStringStatus(singleSelectStatues.options),
-      position: getCurrentStatus(singleSelectStatues.position),
-      titleSize: getStringStatusByCurrentStatus(singleSelectStatues.titleSize),
-      descSize: getStringStatusByCurrentStatus(singleSelectStatues.descSize),
-      titleWeight: getCurrentStatus(singleSelectStatues.titleWeight),
-      descWeight: getCurrentStatus(singleSelectStatues.descWeight),
-      titleItalic: getCurrentStatus(singleSelectStatues.titleItalic),
-      descItalic: getCurrentStatus(singleSelectStatues.descItalic),
-      titleColor: getTextStatus(singleSelectStatues.titleColor),
-      descColor: getTextStatus(singleSelectStatues.descColor),
-    }),
-    [singleSelectStatues]
-  );
+  if (!singlePicStatus || !singlePicStatus.title) {
+    return <div>加载中...</div>;
+  }
+
+  const style = useComputedStyle(singlePicStatus);
+  const picOptions = getStringStatus(singlePicStatus.options) as unknown as PicTitleDescStatusArr;
 
   return (
-    <>
-      <MaterialHeader {...computedState} />
-      <div style={{ paddingTop: '10px' }}>
-        <Radio.Group onChange={(e) => setValue(e.target.value)} value={value}>
-          {computedState.options.map((Item, index) => {
-            return (
-              <>
-                {/* 图片单选 */}
-                ❓图片单选
-              </>
-            );
-          })}
-        </Radio.Group>
-      </div>
-    </>
+    <SurveyQuestionWrapper computedStyle={style}>
+      <Radio.Group
+        onChange={(e) => !preview && setValue(e.target.value)}
+        value={value}
+        disabled={preview}
+      >
+        {picOptions.map((item, index) => (
+          <Radio key={index} value={index} style={{ marginBottom: 16, display: 'block' }}>
+            <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              {item.value ? (
+                <Image
+                  src={item.value}
+                  alt={item.picTitle}
+                  width={120}
+                  height={80}
+                  style={{ objectFit: 'cover', borderRadius: 4 }}
+                  preview={!preview}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 120,
+                    height: 80,
+                    backgroundColor: '#f5f5f5',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    borderRadius: 4,
+                    border: '1px dashed #d9d9d9',
+                    color: '#999',
+                    fontSize: 12,
+                  }}
+                >
+                  暂无图片
+                </div>
+              )}
+              <span style={{ fontWeight: 500 }}>{item.picTitle}</span>
+              {item.picDesc && (
+                <span style={{ fontSize: 12, color: '#909399' }}>{item.picDesc}</span>
+              )}
+            </div>
+          </Radio>
+        ))}
+      </Radio.Group>
+    </SurveyQuestionWrapper>
   );
 }

@@ -8,6 +8,16 @@ const initialState = {
     'single-pic-select': defaultStatusMap['single-pic-select'](),
     'multi-select': defaultStatusMap['multi-select'](),
     'input': defaultStatusMap['input'](),
+    'rating': defaultStatusMap['rating'](),
+    'date-picker': defaultStatusMap['date-picker'](),
+    'nps': defaultStatusMap['nps'](),
+    'note': defaultStatusMap['note'](),
+    'name-input': defaultStatusMap['name-input'](),
+    'phone-input': defaultStatusMap['phone-input'](),
+    'email-input': defaultStatusMap['email-input'](),
+    'tel-input': defaultStatusMap['tel-input'](),
+    'address': defaultStatusMap['address'](),
+    'textarea': defaultStatusMap['textarea'](),
   },
 };
 

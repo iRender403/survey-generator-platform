@@ -1,26 +1,30 @@
-export default function MaterialsHeader(props: any) {
-  const {
-    title,
-    desc,
-    position,
-    titleSize,
-    descSize,
-    titleWeight,
-    descWeight,
-    titleItalic,
-    descItalic,
-    titleColor,
-    descColor,
-  } = props;
+interface MaterialsHeaderProps {
+  title: string;
+  desc: string;
+  titleSize: string;
+  descSize: string;
+  titleWeight: number;
+  descWeight: number;
+  titleItalic: number;
+  descItalic: number;
+  titleColor: string;
+  descColor: string;
+}
 
-  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
-    0: 'left',
-    1: 'center',
-    2: 'right',
-  };
-
+export default function MaterialsHeader({
+  title,
+  desc,
+  titleSize,
+  descSize,
+  titleWeight,
+  descWeight,
+  titleItalic,
+  descItalic,
+  titleColor,
+  descColor,
+}: MaterialsHeaderProps) {
   return (
-    <div style={{ marginBottom: '15px', textAlign: positionMap[position] ?? 'left' }}>
+    <div style={{ marginBottom: '15px' }}>
       {/* 标题 */}
       <h2
         style={{

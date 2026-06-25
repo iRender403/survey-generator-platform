@@ -8,7 +8,6 @@ interface EditorPanelProps {
 }
 
 export default function EditorPanel({ status, onUpdate }: EditorPanelProps) {
-  const renderCount = useRef(0);
   const statusRef = useRef(status);
   
   useEffect(() => {

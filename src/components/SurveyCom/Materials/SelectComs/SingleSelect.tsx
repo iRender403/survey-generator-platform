@@ -1,50 +1,28 @@
-import MaterialHeader from "../../Common/MaterialsHeader";
-import { useOutletContext } from "react-router-dom";
-import { getTextStatus, getStringStatus, getCurrentStatus, getStringStatusByCurrentStatus } from "@/utils";
-import { useState } from "react";
-import { Radio } from "antd";
-import type { OptionsStatus } from "@/types/editPropsType";
+import { useOutletContext } from 'react-router-dom';
+import { getStringStatus } from '@/utils';
+import { useComputedStyle } from '@/hooks/useComputedStyle';
+import SurveyQuestionWrapper from '../../Common/SurveyQuestionWrapper';
+import { useState } from 'react';
+import { Radio } from 'antd';
+import type { OptionsStatus } from '@/types/editPropsType';
 
-export default function SigleSelect(props: { status?: (OptionsStatus & number) | OptionsStatus; preview?: boolean }) {
+export default function SingleSelect(props: { status?: OptionsStatus; preview?: boolean }) {
   const { preview } = props;
-  const singleSelectStatues: (OptionsStatus & number) | OptionsStatus = props.status || useOutletContext();
+  const singleSelectStatues: OptionsStatus = props.status || useOutletContext();
   const [value, setValue] = useState(0);
 
-  const computedState = {
-    title: getTextStatus(singleSelectStatues.title),
-    desc: getTextStatus(singleSelectStatues.desc),
-    options: getStringStatus(singleSelectStatues.options),
-    position: getCurrentStatus(singleSelectStatues.position),
-    titleSize: getStringStatusByCurrentStatus(singleSelectStatues.titleSize),
-    descSize: getStringStatusByCurrentStatus(singleSelectStatues.descSize),
-    titleWeight: getCurrentStatus(singleSelectStatues.titleWeight),
-    descWeight: getCurrentStatus(singleSelectStatues.descWeight),
-    titleItalic: getCurrentStatus(singleSelectStatues.titleItalic),
-    descItalic: getCurrentStatus(singleSelectStatues.descItalic),
-    titleColor: getTextStatus(singleSelectStatues.titleColor),
-    descColor: getTextStatus(singleSelectStatues.descColor),
-  };
-
-  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
-    0: 'left',
-    1: 'center',
-    2: 'right',
-  };
+  const style = useComputedStyle(singleSelectStatues);
+  const options = getStringStatus(singleSelectStatues.options) as string[];
 
   return (
-    <div style={{ textAlign: positionMap[computedState.position] ?? 'left' }}>
-      <MaterialHeader {...computedState} />
-      <div style={{ paddingTop: "10px" }}>
-        <Radio.Group onChange={(e) => setValue(e.target.value)} value={value}>
-          {computedState.options.map((Item, index) => {
-            return (
-              <Radio key={index} value={Item}>
-                {typeof Item === "string" ? Item : JSON.stringify(Item)}
-              </Radio>
-            );
-          })}
-        </Radio.Group>
-      </div>
-    </div>
+    <SurveyQuestionWrapper computedStyle={style}>
+      <Radio.Group onChange={(e) => setValue(e.target.value)} value={value} disabled={preview}>
+        {options.map((item, index) => (
+          <Radio key={index} value={item}>
+            {typeof item === 'string' ? item : JSON.stringify(item)}
+          </Radio>
+        ))}
+      </Radio.Group>
+    </SurveyQuestionWrapper>
   );
 }

@@ -5,8 +5,12 @@ import { NavLink } from "react-router-dom";
 export default function InputGroupView() {
   const items = [
     {
-      to: "/material/input",
+      to: "/material/input/input",
       name: "输入框",
+    },
+    {
+      to: "/material/input/textarea",
+      name: "多行文本",
     },
   ];
 

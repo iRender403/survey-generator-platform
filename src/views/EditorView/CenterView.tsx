@@ -71,7 +71,7 @@ export default function CenterView() {
                 style={{ marginBottom: "20px", position: "relative" }}
               >
                 <DraggableCom id={component.id}>
-                  <MaterialComponent status={component.status} />
+                  <MaterialComponent status={component.status as any} />
                 </DraggableCom>
                 <DeleteOutlined
                   onClick={(e) => {
