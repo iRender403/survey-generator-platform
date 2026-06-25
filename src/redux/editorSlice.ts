@@ -43,9 +43,13 @@ const editorSlice = createSlice({
       if (state.currentIndex >= 0 && state.currentIndex < state.comStatus.length) {
         const currentComponent = state.comStatus[state.currentIndex];
 
-        if (currentComponent.status[payload.type as keyof typeof currentComponent.status]) {
-          const oldValue = (currentComponent.status[payload.type as keyof typeof currentComponent.status] as any).status;
-          (currentComponent.status[payload.type as keyof typeof currentComponent.status] as any).status = payload.value;
+        const field = currentComponent.status[payload.type as keyof typeof currentComponent.status] as any;
+        if (field) {
+          if (typeof payload.value === 'number') {
+            field.currentStatus = payload.value;
+          } else {
+            field.status = payload.value;
+          }
         }
       }
     },

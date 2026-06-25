@@ -12,6 +12,7 @@ interface SizeEditorProps {
 }
 
 export default function SizeEditor(props: SizeEditorProps) {
+
   const { type, status, onUpdate } = props;
   const updateStatus = useContext(UpdateStatusContext);
 

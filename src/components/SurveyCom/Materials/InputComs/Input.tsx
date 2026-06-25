@@ -36,17 +36,23 @@ export default function Input(props: InputProps) {
     descColor: getTextStatus(inputStatus.descColor),
   };
 
+  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
+    0: 'left',
+    1: 'center',
+    2: 'right',
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (preview) return;
     dispatch(setContent(e.target.value));
   };
 
   return (
-    <>
+    <div style={{ textAlign: positionMap[computedState.position] ?? 'left' }}>
       <MaterialHeader {...computedState} />
       <div style={{ paddingTop: "10px" }}>
         <AntInput placeholder={computedState.content} onChange={handleChange} style={{ width: "100%" }} />
       </div>
-    </>
+    </div>
   );
 }

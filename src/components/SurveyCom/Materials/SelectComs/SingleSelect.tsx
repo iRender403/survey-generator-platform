@@ -24,8 +24,15 @@ export default function SigleSelect(props: { status?: (OptionsStatus & number) |
     titleColor: getTextStatus(singleSelectStatues.titleColor),
     descColor: getTextStatus(singleSelectStatues.descColor),
   };
+
+  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
+    0: 'left',
+    1: 'center',
+    2: 'right',
+  };
+
   return (
-    <>
+    <div style={{ textAlign: positionMap[computedState.position] ?? 'left' }}>
       <MaterialHeader {...computedState} />
       <div style={{ paddingTop: "10px" }}>
         <Radio.Group onChange={(e) => setValue(e.target.value)} value={value}>
@@ -38,6 +45,6 @@ export default function SigleSelect(props: { status?: (OptionsStatus & number) |
           })}
         </Radio.Group>
       </div>
-    </>
+    </div>
   );
 }

@@ -2,7 +2,6 @@ export default function MaterialsHeader(props: any) {
   const {
     title,
     desc,
-    options,
     position,
     titleSize,
     descSize,
@@ -13,13 +12,22 @@ export default function MaterialsHeader(props: any) {
     titleColor,
     descColor,
   } = props;
+
+  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
+    0: 'left',
+    1: 'center',
+    2: 'right',
+  };
+
   return (
-    <div style={{ marginBottom: '15px' }}>
+    <div style={{ marginBottom: '15px', textAlign: positionMap[position] ?? 'left' }}>
       {/* 标题 */}
       <h2
         style={{
-          fontSize: '20px',
-          fontWeight: 100,
+          fontSize: (titleSize || '20') + 'px',
+          fontWeight: titleWeight === 0 ? 700 : 400,
+          fontStyle: titleItalic === 0 ? 'italic' : 'normal',
+          color: titleColor || '#000',
           margin: 0,
         }}
       >
@@ -28,8 +36,10 @@ export default function MaterialsHeader(props: any) {
       {/* 描述 */}
       <div
         style={{
-          fontSize: '14px',
-          color: '#606266',
+          fontSize: (descSize || '14') + 'px',
+          fontWeight: descWeight === 0 ? 700 : 400,
+          fontStyle: descItalic === 0 ? 'italic' : 'normal',
+          color: descColor || '#606266',
           textIndent: '5px',
           marginTop: '5px',
         }}

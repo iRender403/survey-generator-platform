@@ -36,12 +36,18 @@ export default function MultiSelect(props: MultiSelectProps) {
     descColor: getTextStatus(multiSelectStatues.descColor),
   };
 
+  const positionMap: Record<number, 'left' | 'center' | 'right'> = {
+    0: 'left',
+    1: 'center',
+    2: 'right',
+  };
+
   const handleChange = (checkedValues: number[]) => {
     setValue(checkedValues);
   };
 
   return (
-    <>
+    <div style={{ textAlign: positionMap[computedState.position] ?? 'left' }}>
       <MaterialHeader {...computedState} />
       <div style={{ paddingTop: "10px" }}>
         <Checkbox.Group onChange={handleChange} value={value}>
@@ -54,6 +60,6 @@ export default function MultiSelect(props: MultiSelectProps) {
           })}
         </Checkbox.Group>
       </div>
-    </>
+    </div>
   );
 }
